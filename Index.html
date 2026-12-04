@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Swam Linn Htet</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #4a0e17; /* အနီရင့်ရောင် Background */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Greeting Text Styling & Animations */
+    .greeting {
+      text-align: center;
+      position: absolute;
+      top: 8%;
+      z-index: 10;
+      transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .greeting h1 {
+      color: #ffd700;
+      font-size: 2.8rem;
+      letter-spacing: 4px;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.6), 2px 2px 4px rgba(0,0,0,0.5);
+      opacity: 0;
+      transform: translateY(-20px) scale(0.9);
+      animation: textFadeIn 0.8s ease-out forwards;
+      animation-delay: 6.3s;
+    }
+
+    .greeting h2 {
+      color: #ffffff;
+      font-size: 2rem;
+      margin-top: 8px;
+      letter-spacing: 2px;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.4), 2px 2px 4px rgba(0,0,0,0.5);
+      opacity: 0;
+      transform: translateY(-15px);
+      animation: textFadeIn 0.8s ease-out forwards;
+      animation-delay: 7.0s;
+    }
+
+    /* Typing Effect Subtitle */
+    .typing-text {
+      color: #ffccbc;
+      font-size: 1.2rem;
+      margin-top: 15px;
+      letter-spacing: 1.5px;
+      font-family: monospace;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid #ffccbc;
+      width: 0;
+      display: inline-block;
+      opacity: 0;
+      animation: typing 3s steps(31, end) forwards, blink-caret 0.75s step-end infinite;
+      animation-delay: 7.8s, 7.8s;
+    }
+
+    /* Stage Layout */
+    .stage {
+      position: relative;
+      width: 320px;
+      height: 380px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 20px;
+      margin-top: 80px;
+      transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Exit Transitions when Flame is Tapped */
+    .container.exit .greeting {
+      transform: translateY(-500px);
+      opacity: 0;
+    }
+
+    .container.exit .stage {
+      transform: translateY(600px);
+      opacity: 0;
+    }
+
+    /* 1. Cake Layers Animation & Z-INDEX Hierarchy */
+    .layer {
+      position: relative;
+      background-color: #5c3a21;
+      border-radius: 12px 12px 6px 6px;
+      opacity: 0;
+      transform: translateY(-500px);
+      box-shadow: inset 0 -8px 0 rgba(0,0,0,0.2), 0 6px 12px rgba(0,0,0,0.4);
+    }
+
+    .layer-top {
+      width: 120px;
+      height: 60px;
+      animation: dropIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.27) forwards;
+      animation-delay: 1.9s;
+      z-index: 1;
+    }
+
+    .layer-middle {
+      width: 180px;
+      height: 70px;
+      animation: dropIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.27) forwards;
+      animation-delay: 1.1s;
+      z-index: 2;
+    }
+
+    .layer-bottom {
+      width: 240px;
+      height: 80px;
+      animation: dropIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.27) forwards;
+      animation-delay: 0.3s;
+      z-index: 3;
+    }
+
+    /* 2. Cream Animation */
+    .cream {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 22px;
+      background-color: #fff8e7;
+      border-radius: 12px 12px 10px 10px;
+      opacity: 0;
+      transform: translateY(-20px);
+      animation: creamDrip 0.6s ease-out forwards;
+      z-index: 2;
+    }
+
+    .cream::after {
+      content: '';
+      position: absolute;
+      top: 15px;
+      left: 10%;
+      width: 80%;
+      height: 12px;
+      background: radial-gradient(circle, #fff8e7 60%, transparent 65%);
+      background-size: 20px 20px;
+    }
+
+    .layer-bottom .cream { animation-delay: 2.7s; }
+    .layer-middle .cream { animation-delay: 3.1s; }
+    .layer-top .cream    { animation-delay: 3.5s; }
+
+    /* 3. Toppings (Cherries) Animation */
+    .toppings {
+      position: absolute;
+      top: -10px;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 12px;
+      opacity: 0;
+      transform: scale(0);
+      animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.27) forwards;
+      animation-delay: 4.2s;
+      z-index: 4;
+    }
+
+    .cherry {
+      width: 15px;
+      height: 15px;
+      background-color: #de3163;
+      border-radius: 50%;
+      box-shadow: inset -2px -2px 0 rgba(0,0,0,0.25), 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    /* 4. Candle Animation */
+    .candle {
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(-300px);
+      width: 12px;
+      height: 45px;
+      background: repeating-linear-gradient(45deg, #ff4b5c, #ff4b5c 5px, #ffffff 5px, #ffffff 10px);
+      border-radius: 3px 3px 0 0;
+      opacity: 0;
+      animation: dropCandle 0.7s ease-out forwards;
+      animation-delay: 4.9s;
+      z-index: 5;
+    }
+
+    .wick {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 6px;
+      background-color: #222;
+    }
+
+    /* 5. Flame Animation & Interactive Touch */
+    .flame {
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      transform-origin: bottom center;
+      width: 16px;
+      height: 24px;
+      background: radial-gradient(ellipse at bottom, #ffffff 0%, #ffeb3b 25%, #ff9800 60%, #f44336 100%);
+      border-radius: 50% 50% 20% 20%;
+      box-shadow: 0 0 12px #ff9800, 0 0 25px #ffeb3b, 0 0 35px #ff5722;
+      animation: ignite 0.4s ease-out forwards, flicker 0.1s infinite alternate;
+      animation-delay: 5.7s, 6.1s;
+      z-index: 6;
+      cursor: pointer;
+    }
+
+    /* Initial Party Poppers Animation */
+    .confetti-container {
+      position: absolute;
+      bottom: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .confetti {
+      position: absolute;
+      bottom: 10px;
+      width: 10px;
+      height: 14px;
+      opacity: 0;
+    }
+
+    .c-left {
+      left: 5%;
+      animation: popLeft 1.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      animation-delay: 6.0s;
+    }
+
+    .c-right {
+      right: 5%;
+      animation: popRight 1.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      animation-delay: 6.0s;
+    }
+
+    .c1 { background-color: #ffd700; }
+    .c2 { background-color: #ff4081; }
+    .c3 { background-color: #00e676; }
+    .c4 { background-color: #00e5ff; }
+    .c5 { background-color: #ff9100; }
+
+    /* Burst From Flame Effect */
+    .flame-burst {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 30;
+      animation: burstOut 0.8s ease-out forwards;
+    }
+
+    /* Final Wish Message */
+    .final-wish-container {
+      position: absolute;
+      width: 85%;
+      max-width: 650px;
+      text-align: center;
+      z-index: 50;
+      display: none;
+      opacity: 1;
+      transform: translateY(0);
+      transition: transform 1.1s cubic-bezier(0.4, 0, 0.2, 1), opacity 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .final-wish-container.slide-up {
+      transform: translateY(-450px);
+      opacity: 0;
+    }
+
+    .final-wish-text {
+      color: #fff8e7;
+      font-size: 1.35rem;
+      line-height: 1.8;
+      letter-spacing: 1px;
+      font-family: 'Georgia', serif;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+      border-right: 3px solid #ffd700;
+      padding-right: 4px;
+      animation: blink-caret 0.75s step-end infinite;
+    }
+
+    /* Gift Box Section */
+    .gift-section {
+      position: absolute;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      transform: translateY(500px);
+      opacity: 0;
+      transition: transform 1.1s cubic-bezier(0.175, 0.885, 0.32, 1.27), opacity 1.1s ease-out;
+    }
+
+    .gift-section.slide-in {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .gift-box {
+      position: relative;
+      width: 120px;
+      height: 110px;
+      cursor: pointer;
+      animation: floatBox 2s ease-in-out infinite;
+    }
+
+    .gift-box.opened {
+      animation: none;
+    }
+
+    .gift-body {
+      position: absolute;
+      bottom: 0;
+      width: 110px;
+      height: 85px;
+      left: 5px;
+      background: linear-gradient(135deg, #e91e63, #ad1457);
+      border-radius: 4px 4px 10px 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      z-index: 2;
+    }
+
+    .gift-body::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 100%;
+      background-color: #ffd700;
+    }
+
+    .gift-lid-wrapper {
+      position: absolute;
+      top: 10px;
+      width: 120px;
+      height: 34px;
+      left: 0;
+      z-index: 4;
+      transform-origin: left bottom;
+      transition: transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.27), opacity 0.7s ease;
+    }
+
+    .gift-box.opened .gift-lid-wrapper {
+      transform: translate(-35px, -65px) rotate(-42deg);
+      opacity: 0;
+    }
+
+    .gift-lid {
+      position: absolute;
+      bottom: 0;
+      width: 120px;
+      height: 26px;
+      left: 0;
+      background: linear-gradient(135deg, #f06292, #c2185b);
+      border-radius: 6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+    }
+
+    .gift-lid::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 100%;
+      background-color: #ffd700;
+    }
+
+    .gift-bow {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 18px;
+    }
+
+    .gift-bow::before,
+    .gift-bow::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 20px;
+      height: 16px;
+      border: 4px solid #ffd700;
+      border-radius: 50%;
+    }
+
+    .gift-bow::before {
+      left: 0;
+      transform: rotate(-20deg);
+    }
+
+    .gift-bow::after {
+      right: 0;
+      transform: rotate(20deg);
+    }
+
+    .tap-open-text {
+      margin-top: 24px;
+      color: #ffd700;
+      font-size: 1.2rem;
+      letter-spacing: 1.5px;
+      font-family: monospace;
+      border-right: 3px solid #ffd700;
+      padding-right: 4px;
+      min-height: 1.5em;
+      text-align: center;
+      animation: blink-caret 0.75s step-end infinite;
+    }
+
+    /* Floating Hearts From Gift Box */
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 80;
+      font-size: 24px;
+      animation: floatHeartUp var(--dur, 2.2s) ease-out forwards;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    /* Keyframe Animations */
+    @keyframes dropIn {
+      0% { opacity: 0; transform: translateY(-500px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes creamDrip {
+      0% { opacity: 0; transform: translateY(-15px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes dropCandle {
+      0% { opacity: 0; transform: translateX(-50%) translateY(-300px); }
+      100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+
+    @keyframes ignite {
+      0% { transform: translateX(-50%) scale(0); }
+      100% { transform: translateX(-50%) scale(1); }
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+      100% { transform: translateX(-50%) scale(1.06) rotate(2deg); }
+    }
+
+    @keyframes textFadeIn {
+      0% { opacity: 0; transform: translateY(-20px) scale(0.9); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes typing {
+      from { width: 0; opacity: 1; }
+      to { width: 100%; opacity: 1; }
+    }
+
+    @keyframes blink-caret {
+      from, to { border-color: transparent; }
+      50% { border-color: #ffd700; }
+    }
+
+    @keyframes popLeft {
+      0% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(720deg); }
+    }
+
+    @keyframes popRight {
+      0% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+      100% { opacity: 0; transform: translate(calc(-1 * var(--dx)), var(--dy)) rotate(-720deg); }
+    }
+
+    @keyframes burstOut {
+      0% { opacity: 1; transform: translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(0.3); }
+    }
+
+    @keyframes floatBox {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes floatHeartUp {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.4) rotate(0deg);
+      }
+      15% {
+        opacity: 1;
+        transform: translate(calc(var(--hx) * 0.2), -35px) scale(1.1) rotate(var(--hrot));
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--hx), var(--hy)) scale(1.25) rotate(calc(var(--hrot) * 2));
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="mainContainer">
+    <!-- Center Greeting Text -->
+    <div class="greeting">
+      <h1>HAPPY BIRTHDAY</h1>
+      <h2>Swam Linn Htet</h2>
+      <div class="typing-container">
+        <span class="typing-text">make a wish and tap the flame!!</span>
+      </div>
+    </div>
+
+    <!-- Cake Stage -->
+    <div class="stage">
+      <!-- Top Layer (z-index: 1) -->
+      <div class="layer layer-top">
+        <div class="candle">
+          <div class="wick">
+            <div class="flame" id="flame"></div>
+          </div>
+        </div>
+        <div class="toppings">
+          <div class="cherry"></div>
+          <div class="cherry"></div>
+        </div>
+        <div class="cream"></div>
+      </div>
+
+      <!-- Middle Layer (z-index: 2) -->
+      <div class="layer layer-middle">
+        <div class="toppings">
+          <div class="cherry"></div>
+          <div class="cherry"></div>
+          <div class="cherry"></div>
+        </div>
+        <div class="cream"></div>
+      </div>
+
+      <!-- Bottom Layer (z-index: 3) -->
+      <div class="layer layer-bottom">
+        <div class="toppings">
+          <div class="cherry"></div>
+          <div class="cherry"></div>
+          <div class="cherry"></div>
+          <div class="cherry"></div>
+        </div>
+        <div class="cream"></div>
+      </div>
+    </div>
+
+    <!-- Initial Bottom Corner Poppers -->
+    <div class="confetti-container">
+      <div class="confetti c-left c1" style="--dx: 120px; --dy: -450px;"></div>
+      <div class="confetti c-left c2" style="--dx: 220px; --dy: -380px;"></div>
+      <div class="confetti c-left c3" style="--dx: 180px; --dy: -520px;"></div>
+      <div class="confetti c-left c4" style="--dx: 280px; --dy: -300px;"></div>
+      <div class="confetti c-left c5" style="--dx: 100px; --dy: -320px;"></div>
+
+      <div class="confetti c-right c1" style="--dx: 120px; --dy: -450px;"></div>
+      <div class="confetti c-right c3" style="--dx: 220px; --dy: -380px;"></div>
+      <div class="confetti c-right c4" style="--dx: 180px; --dy: -520px;"></div>
+      <div class="confetti c-right c5" style="--dx: 280px; --dy: -300px;"></div>
+      <div class="confetti c-right c2" style="--dx: 100px; --dy: -320px;"></div>
+    </div>
+
+    <!-- Final Wish Container -->
+    <div class="final-wish-container" id="wishContainer">
+      <span class="final-wish-text" id="wishText"></span>
+    </div>
+
+    <!-- Gift Box & Tap to Open -->
+    <div class="gift-section" id="giftSection">
+      <div class="gift-box" id="giftBox">
+        <div class="gift-lid-wrapper">
+          <div class="gift-bow"></div>
+          <div class="gift-lid"></div>
+        </div>
+        <div class="gift-body"></div>
+      </div>
+      <span class="tap-open-text" id="tapOpenText"></span>
+    </div>
+  </div>
+
+  <script>
+    const flame = document.getElementById('flame');
+    const container = document.getElementById('mainContainer');
+    const wishContainer = document.getElementById('wishContainer');
+    const wishTextElement = document.getElementById('wishText');
+    const giftSection = document.getElementById('giftSection');
+    const giftBox = document.getElementById('giftBox');
+    const tapOpenTextElement = document.getElementById('tapOpenText');
+
+    const fullWishMessage = "Whatever you wished for, I hope it comes true my friend! I know you're going to be an amazing Health Assistant who cares deeply for people's health. Even more importantly, may you always be a son your parents are proud of. Wishing you great health, happiness, and success ahead!";
+    const tapOpenMessage = "tap to open";
+    const giftReplyMessage = "money ma shi lo a chit twy pl u ";
+
+    let isGiftOpened = false;
+
+    flame.addEventListener('click', function() {
+      const rect = flame.getBoundingClientRect();
+      const flameX = rect.left + rect.width / 2;
+      const flameY = rect.top + rect.height / 2;
+
+      // 1. Flame Burst Effect
+      const colors = ['#ffd700', '#ff4081', '#00e676', '#00e5ff', '#ff9100', '#ffffff'];
+      for (let i = 0; i < 40; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'flame-burst';
+        particle.style.left = flameX + 'px';
+        particle.style.top = flameY + 'px';
+        particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = 80 + Math.random() * 180;
+        const x = Math.cos(angle) * velocity;
+        const y = Math.sin(angle) * velocity;
+
+        particle.style.setProperty('--x', `${x}px`);
+        particle.style.setProperty('--y', `${y}px`);
+
+        document.body.appendChild(particle);
+
+        setTimeout(() => particle.remove(), 800);
+      }
+
+      // 2. Hide flame
+      flame.style.display = 'none';
+
+      // 3. Exit transition for cake and old text
+      setTimeout(() => {
+        container.classList.add('exit');
+      }, 150);
+
+      // 4. Show new wish container & start typewriter effect
+      setTimeout(() => {
+        wishContainer.style.display = 'block';
+        typeWriterEffect(fullWishMessage, wishTextElement, 45, () => {
+          setTimeout(() => {
+            wishContainer.classList.add('slide-up');
+            giftSection.style.display = 'flex';
+
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                giftSection.classList.add('slide-in');
+              });
+            });
+
+            setTimeout(() => {
+              typeWriterEffect(tapOpenMessage, tapOpenTextElement, 85);
+            }, 900);
+          }, 1200);
+        });
+      }, 1300);
+    });
+
+    // Gift Box Click Event: Delete old text -> Type new text -> Open lid & spawn hearts
+    giftBox.addEventListener('click', function() {
+      if (isGiftOpened) return;
+      isGiftOpened = true;
+
+      deleteAndTypeEffect(tapOpenTextElement, giftReplyMessage, 45, 55, () => {
+        giftBox.classList.add('opened');
+        spawnHeartsFromGiftBox(36);
+      });
+    });
+
+    function spawnHeartsFromGiftBox(count) {
+      const rect = giftBox.getBoundingClientRect();
+      const originX = rect.left + rect.width / 2;
+      const originY = rect.top + rect.height * 0.35;
+      const heartSymbols = ['❤️', '💖', '💕', '💗', '💘', '🩷'];
+
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('div');
+          heart.className = 'floating-heart';
+          heart.textContent = heartSymbols[i % heartSymbols.length];
+
+          const startOffsetX = (Math.random() - 0.5) * 50;
+          heart.style.left = (originX + startOffsetX) + 'px';
+          heart.style.top = originY + 'px';
+          heart.style.fontSize = (18 + Math.random() * 18) + 'px';
+
+          const hx = (Math.random() - 0.5) * 320;
+          const hy = -(180 + Math.random() * 280);
+          const hrot = ((Math.random() - 0.5) * 50).toFixed(1) + 'deg';
+          const dur = (1.8 + Math.random() * 1.2).toFixed(2) + 's';
+
+          heart.style.setProperty('--hx', `${hx}px`);
+          heart.style.setProperty('--hy', `${hy}px`);
+          heart.style.setProperty('--hrot', hrot);
+          heart.style.setProperty('--dur', dur);
+
+          document.body.appendChild(heart);
+
+          setTimeout(() => {
+            heart.remove();
+          }, 3200);
+        }, i * 55);
+      }
+    }
+
+    // Delete current text character-by-character, then type new text
+    function deleteAndTypeEffect(element, newText, deleteSpeed, typeSpeed, onComplete) {
+      let currentText = element.textContent;
+      const deleteTimer = setInterval(() => {
+        if (currentText.length > 0) {
+          currentText = currentText.slice(0, -1);
+          element.textContent = currentText;
+        } else {
+          clearInterval(deleteTimer);
+          setTimeout(() => {
+            typeWriterEffect(newText, element, typeSpeed, onComplete);
+          }, 180);
+        }
+      }, deleteSpeed);
+    }
+
+    // Typewriter Function with optional callback
+    function typeWriterEffect(text, element, speed, onComplete) {
+      let index = 0;
+      element.textContent = '';
+      const timer = setInterval(() => {
+        if (index < text.length) {
+          element.textContent += text.charAt(index);
+          index++;
+        } else {
+          clearInterval(timer);
+          if (typeof onComplete === 'function') {
+            onComplete();
+          }
+        }
+      }, speed);
+    }
+  </script>
+
+</body>
+</html>
+
+       
